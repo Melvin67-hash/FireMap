@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk Admin • FIREMAP</title>
+  <style>
+    * { box-sizing:border-box }
+    .fm-body { margin:0; font:14px/1.5 "Segoe UI",sans-serif; color:#1c2534 }
+    .fm-button,.fm-input,.fm-select,.fm-textarea { font:inherit; color:inherit; border:1px solid #e4e7eb; border-radius:8px; padding:9px 13px; background:white }
+    .fm-button { cursor:pointer; background:transparent; border-color:transparent; text-align:left; font-weight:600 }
+    .fm-button:hover,.fm-button.on { background:#fff4d9; color:#885000 }
+    .fm-button:disabled { opacity:.4; cursor:default }
+    .fm-button:focus-visible,.fm-input:focus,.fm-select:focus,.fm-textarea:focus { outline:2px solid #a86100 }
+    .fm-small { display:block; color:#697384; font-size:12px; font-weight:400 }
+    .fm-h1,.fm-h2,.fm-h3,.fm-p { margin:3px 0 }
+    .fm-h1 { font-size:28px; letter-spacing:-.7px }
+    .primary { background:#ffb409; flex:1; text-align:center }
+    .fm-a { color:#825000; text-decoration:none; font-weight:600 }
+    .fm-a:hover { text-decoration:underline }
+    .metric3 .fm-i,.fm-td .fm-i,.error { color:#be3d10 }
+    /* Login */
+    .login-page { display:grid; place-items:center; min-height:100vh; background:linear-gradient(125deg,#ffb409 35%,#fff7e5 35%); padding:18px }
+    .login { width:min(420px,100%); background:white; padding:32px; border-radius:22px; box-shadow:0 16px 60px #673d001a }
+    .login .fm-label,.login .fm-details { display:block; margin:16px 0 }
+    .login .fm-input:not([type=checkbox]),.login .fm-button { display:block; width:100%; padding:13px; margin-top:5px }
+    .login .fm-summary { cursor:pointer }
+    @media(max-width:950px) {
+      .login { padding:22px }
+    }
+  </style>
+</head>
+<body class="login-page fm-body">
+  <form id="login" class="login fm-form">
+    <img src="../img/logo.png" alt="FIREMAP" width="72" class="fm-img">
+    <small class="fm-small">FIREMAP / KECAMATAN BOJONGSOANG</small>
+    <h1 class="fm-h1">Masuk sebagai admin</h1>
+    <label class="fm-label">Email admin
+      <input id="email" type="email" required autocomplete="username" placeholder="admin@firemap.test" class="fm-input">
+    </label>
+    <label class="fm-label">Kata sandi
+      <input id="password" type="password" required autocomplete="current-password" class="fm-input">
+    </label>
+    <label class="fm-label"><input type="checkbox" id="show" class="fm-input"> Tampilkan kata sandi</label>
+    <p id="error" class="error fm-p" role="alert"></p>
+    <button class="primary fm-button" type="submit">Masuk</button>
+    <details class="fm-details">
+      <summary class="fm-summary">Akun demo lokal</summary>
+      <p class="fm-p">admin@firemap.test · Firemap123</p>
+      <small class="fm-small">Simulasi tanpa autentikasi server. Gunakan data contoh.</small>
+    </details>
+    <a href="../login.html" class="fm-a">Masuk sebagai warga ↗</a>
+  </form>
+
+  <script>
+    const email = document.getElementById('email')
+    const password = document.getElementById('password')
+
+    document.getElementById('show').onchange = function () {
+      password.type = this.checked ? 'text' : 'password'
+    }
+
+    // Validasi contoh untuk belajar. Produksi memerlukan server.
+    document.getElementById('login').onsubmit = function (event) {
+      event.preventDefault()
+      if (email.value.trim().toLowerCase() !== 'admin@firemap.test' || password.value !== 'Firemap123') {
+        document.getElementById('error').textContent = 'Email atau kata sandi salah.'
+        return
+      }
+      sessionStorage.setItem('fmAdmin', 'aktif')
+      location.replace('dashboard.html')
+    }
+  </script>
+</body>
+</html>

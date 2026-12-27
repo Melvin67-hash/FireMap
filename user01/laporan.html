@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FireMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root { --orange: #ffb30f;
+  --blue: #c5dbfa;
+  --pink: #fac8cb;
+  --green: #b5d7b5;
+  --text: #222; }
+* { box-sizing: border-box;
+  font-family: "Poppins", sans-serif; }
+body { margin: 0;
+  background: #e9e9e9;
+  color: var(--text); }
+.phone { position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  padding-bottom: 80px; }
+.center { text-align: center; }
+.top-bar { height: 110px;
+  background: var(--orange); }
+.card { flex: 1;
+  padding: 14px 6px;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer; }
+.card b { display: block;
+  font-size: 20px; }
+.card svg { width: 34px;
+  height: 34px; }
+.green { background: var(--green); }
+.strip { display: block;
+  margin: 0 20px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #f4a9a9;
+  color: white;
+  font-size: 11px;
+  text-align: center;
+  text-decoration: none; }
+.strip.ok { background: #a8e0b4;
+  color: #1b6b2f; }
+.detail-head { display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  margin-top: -70px; }
+.detail-head .card { flex: none;
+  width: 110px; }
+.detail-head h3 { position: absolute;
+  top: 0;
+  left: 144px;
+  right: 12px;
+  height: 110px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: clamp(20px, 6.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.15; }
+.report-card { margin: 16px 20px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 11px; }
+.label2 { display: flex;
+  justify-content: space-between;
+  margin: 10px 0 6px;
+  font-weight: 700; }
+.label2 small { font-weight: 400;
+  color: #777; }
+.mini-map { height: 100px;
+  border-radius: 8px; }
+.detail-box { padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-height: 40px; }
+.badge { display: inline-block;
+  margin-right: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fde2a4;
+  font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+</head>
+<body>
+  <div class="phone">
+    <div class="top-bar"></div>>
+
+    <div class="detail-head">
+      <div class="card green">
+        <svg viewBox="0 0 24 24" fill="#27ae60"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 13h8v1.5H9V13zm0 3h8v1.5H9V16z"/></svg>
+        <b id="jml">0</b>Laporan Saya
+      </div>
+      <h3>Laporan</h3>
+    </div>
+
+    <div id="daftar"></div>
+  </div>
+
+  <div id="nav"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    requireLogin();
+    renderNav("home");
+
+    // Laporan milik user yang sedang login (terbaru di atas)
+    var laporan = getData("reports", []).filter(function (r) {
+      return r.email === currentUser().email;
+    }).reverse();
+
+    document.getElementById("jml").textContent = laporan.length;
+
+    var html = "";
+    laporan.forEach(function (r, i) {
+      html += '<div class="report-card">';
+      html += '<div class="label2"><span><i class="fa-solid fa-location-dot fa-fw" style="color:#ffb30f"></i> Lokasi Kejadian</span> <small>' + r.id + ' · ' + r.waktu + '</small></div>';
+      html += '<div class="mini-map" id="m' + i + '"></div>';
+      html += '<div class="label2"><span><i class="fa-solid fa-pen-to-square fa-fw" style="color:#ffb30f"></i> Detail Laporan</span></div>';
+      html += '<div class="detail-box">' + r.detail + '</div>';
+      html += '<div class="label2"><span><i class="fa-solid fa-triangle-exclamation fa-fw" style="color:#ffb30f"></i> Kategori Potensi Kebakaran</span></div>';
+      html += '<span class="badge">' + r.kategori + '</span>';
+      if (r.foto) html += '<span class="badge"><i class="fa-solid fa-camera"></i> ' + r.foto + '</span>';
+      html += '<div class="strip ok" style="margin:12px 0 0">Laporan telah diterima dan kini sedang di tinjau oleh pak camat</div>';
+      html += '</div>';
+    });
+    document.getElementById("daftar").innerHTML = html || '<p class="center">Belum ada laporan.</p>';
+
+    // Peta kecil untuk tiap laporan (tidak bisa digeser)
+    laporan.forEach(function (r, i) {
+      var m = L.map("m" + i, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false })
+        .setView([r.lat, r.lng], 15);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "" }).addTo(m);
+      L.marker([r.lat, r.lng]).addTo(m);
+    });
+  </script>
+</body>
+</html>

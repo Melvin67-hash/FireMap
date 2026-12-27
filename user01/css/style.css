@@ -1,0 +1,630 @@
+/* ===== Warna & dasar ===== */
+:root {
+  --orange: #ffb30f;
+  --blue: #c5dbfa;
+  --pink: #fac8cb;
+  --green: #b5d7b5;
+  --text: #222;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #e9e9e9;
+  color: var(--text);
+}
+
+/* Bingkai HP: di laptop tampil di tengah, di HP memenuhi layar */
+.phone {
+  position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+/* ===== Komponen umum ===== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  line-height: 26px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.center {
+  text-align: center;
+}
+
+.error {
+  color: #d62828;
+  font-size: 12px;
+  min-height: 18px;
+  margin: 6px 0;
+}
+
+/* ===== Splash ===== */
+.splash {
+  padding-bottom: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* ===== Halaman welcome ===== */
+.welcome {
+  padding: 120px 40px 0;
+  text-align: center;
+}
+
+.welcome .logo {
+  margin-bottom: 50px;
+}
+
+.welcome .btn {
+  margin-bottom: 14px;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 24px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #f3d98c;
+}
+
+/* ===== Form login & register ===== */
+.form-page {
+  padding: 70px 36px 0;
+  text-align: center;
+}
+
+.form-page .logo {
+  width: 90px;
+  height: 90px;
+}
+
+.form-page h1 {
+  margin: 12px 0 0;
+  font-size: 24px;
+}
+
+.form-page p {
+  margin: 4px 0 24px;
+  font-size: 13px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.input:focus {
+  outline: 2px solid var(--orange);
+}
+
+.password-box {
+  position: relative;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 11px;
+}
+
+.row a {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.terms {
+  font-size: 11px;
+  margin: 4px 0 18px;
+}
+
+.terms a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+/* ===== Halaman sukses ===== */
+.success {
+  padding-top: 170px;
+  text-align: center;
+}
+
+.success .check {
+  font-size: 70px;
+}
+
+.success .btn {
+  width: 80%;
+  margin: 20px auto 10px;
+  font-size: 13px;
+}
+
+.success p {
+  font-size: 13px;
+}
+
+/* ===== Home & lapor: header oranye + kartu ===== */
+.top-bar {
+  height: 110px;
+  background: var(--orange);
+}
+
+.cards {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  margin-top: -70px;
+}
+
+.card {
+  flex: 1;
+  padding: 14px 6px;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.card b {
+  display: block;
+  font-size: 20px;
+}
+
+.card svg {
+  width: 34px;
+  height: 34px;
+}
+
+.blue { background: var(--blue); }
+.pink { background: var(--pink); }
+.green { background: var(--green); }
+
+.section-title {
+  margin: 22px 20px 8px;
+  font-size: 14px;
+}
+
+.map-preview {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 0 20px;
+  border-radius: 10px;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin: 8px 20px;
+  font-size: 11px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.report-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  text-decoration: none;
+}
+
+.report-banner svg {
+  width: 40px;
+  height: 40px;
+  fill: white;
+}
+
+.report-banner div {
+  flex: 1;
+}
+
+.report-banner b {
+  font-size: 16px;
+}
+
+.report-banner small {
+  display: block;
+  font-size: 11px;
+}
+
+.report-banner span {
+  font-size: 28px;
+}
+
+/* ===== Form laporan ===== */
+.label {
+  margin: 18px 20px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+.label button {
+  border: none;
+  background: none;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#map {
+  height: 140px;
+  margin: 0 20px;
+  border-radius: 10px;
+}
+
+textarea.input {
+  width: calc(100% - 40px);
+  height: 80px;
+  margin: 0 20px;
+  resize: none;
+}
+
+.counter {
+  text-align: right;
+  margin: -26px 30px 0 0;
+  font-size: 10px;
+  color: #777;
+  position: relative;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.chip {
+  flex: 1;
+  padding: 10px 2px;
+  border: none;
+  border-radius: 10px;
+  background: #eee;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  font-size: 20px;
+}
+
+.chip.active {
+  background: #fde2a4;
+}
+
+.send {
+  width: 140px;
+  margin: 24px auto 0;
+}
+
+.photo-name {
+  margin: 8px 20px 0;
+  font-size: 11px;
+  color: #555;
+}
+
+/* ===== Notifikasi & profil ===== */
+.page-title {
+  margin: 0;
+  padding: 40px 20px 20px;
+  background: var(--orange);
+  color: white;
+  font-size: 20px;
+}
+
+.notif {
+  margin: 12px 20px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff6e0;
+  font-size: 13px;
+}
+
+.notif small {
+  display: block;
+  color: #777;
+  margin-top: 4px;
+}
+
+.profile {
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.profile .avatar {
+  font-size: 70px;
+}
+
+.profile p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+/* ===== Navigasi bawah ===== */
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  background: white;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav a svg {
+  width: 26px;
+  height: 26px;
+  fill: #222;
+}
+
+.nav a.active svg {
+  fill: var(--orange);
+}
+.nav a[href="report.html"] { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: -13px 0; border-radius: 50%; background: #ffb300; }
+.nav a[href="report.html"] svg { width: 32px; height: 32px; fill: #222; }
+
+/* ===== Strip info di home ===== */
+.strip {
+  display: block;
+  margin: 0 20px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #f4a9a9;
+  color: white;
+  font-size: 11px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.strip.ok {
+  background: #a8e0b4;
+  color: #1b6b2f;
+}
+
+/* ===== Halaman detail (wilayah, laporan, perhatian) ===== */
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  margin-top: -70px;
+}
+
+.detail-head .card {
+  flex: none;
+  width: 110px;
+}
+
+.detail-head h3 {
+  /* judul di area kuning (tinggi sama dengan .top-bar), di kanan kartu */
+  position: absolute;
+  top: 0;
+  left: 144px;
+  right: 12px;
+  height: 110px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: clamp(20px, 6.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.area-name {
+  margin: 28px 20px 10px;
+  font-size: 20px;
+}
+
+/* Kartu laporan */
+.report-card {
+  margin: 16px 20px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.label2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 6px;
+  font-weight: 700;
+}
+
+.label2 small {
+  font-weight: 400;
+  color: #777;
+}
+
+.mini-map {
+  height: 100px;
+  border-radius: 8px;
+}
+
+.detail-box {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-height: 40px;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fde2a4;
+  font-weight: 600;
+}
+
+/* Tab & daftar notifikasi */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.tab {
+  padding: 10px 20px;
+  color: #777;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #ff5a1f;
+  border-bottom: 2px solid #ff5a1f;
+}
+
+.n-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.n-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #2f80ed;
+}
+
+.n-avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fde2a4;
+  text-align: center;
+  line-height: 36px;
+  font-size: 18px;
+}
+
+.n-item small {
+  display: block;
+  margin-top: 6px;
+  color: #999;
+  font-size: 10px;
+}
+
+.tag-btn {
+  margin: 8px 6px 0 0;
+  padding: 4px 10px;
+  border: 1px solid #ff5a1f;
+  border-radius: 6px;
+  background: #ff5a1f;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tag-btn.outline {
+  background: white;
+  color: #555;
+  border-color: #ccc;
+}

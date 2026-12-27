@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FireMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root { --orange: #ffb30f;
+  --blue: #c5dbfa;
+  --pink: #fac8cb;
+  --green: #b5d7b5;
+  --text: #222; }
+* { box-sizing: border-box;
+  font-family: "Poppins", sans-serif; }
+body { margin: 0;
+  background: #e9e9e9;
+  color: var(--text); }
+.phone { position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  padding-bottom: 80px; }
+.btn { display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer; }
+.back { position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  line-height: 26px;
+  font-size: 20px;
+  text-decoration: none; }
+.error { color: #d62828;
+  font-size: 12px;
+  min-height: 18px;
+  margin: 6px 0; }
+.logo { width: 150px;
+  height: 150px;
+  border-radius: 50%; }
+.form-page { padding: 70px 36px 0;
+  text-align: center; }
+.form-page .logo { width: 90px;
+  height: 90px; }
+.form-page h1 { margin: 12px 0 0;
+  font-size: 24px; }
+.form-page p { margin: 4px 0 24px;
+  font-size: 13px; }
+.input { display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 13px; }
+.input:focus { outline: 2px solid var(--orange); }
+.terms { font-size: 11px;
+  margin: 4px 0 18px; }
+.terms a { color: var(--orange);
+  text-decoration: none; }
+textarea.input { width: calc(100% - 40px);
+  height: 80px;
+  margin: 0 20px;
+  resize: none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <a href="welcome.html" class="back">‹</a>
+    <div class="form-page">
+      <img class="logo" src="img/logo.png" alt="Logo FireMap">
+      <h1>Register</h1>
+      <p>Create your new account</p>
+
+      <form id="formRegister">
+        <input class="input" id="name" type="text" placeholder="Name">
+        <input class="input" id="email" type="email" placeholder="E-mail">
+        <input class="input" id="phone" type="tel" placeholder="Phone">
+        <input class="input" id="pw" type="password" placeholder="Password">
+        <div class="terms">By signing up you agree to our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></div>
+        <div class="error" id="error"></div>
+        <button class="btn" type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById("formRegister").onsubmit = function (e) {
+      e.preventDefault();
+      var error = document.getElementById("error");
+      var user = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        password: document.getElementById("pw").value
+      };
+
+      // validasi sederhana
+      if (!user.name || !user.email || !user.phone || !user.password) {
+        error.textContent = "Semua kolom wajib diisi.";
+        return;
+      }
+      if (user.password.length < 6) {
+        error.textContent = "Password minimal 6 karakter.";
+        return;
+      }
+
+      var users = getData("users", []);
+      var sudahAda = users.some(function (u) {
+        return u.email === user.email || u.phone === user.phone;
+      });
+      if (sudahAda) {
+        error.textContent = "Email atau nomor HP sudah terdaftar.";
+        return;
+      }
+
+      users.push(user);
+      saveData("users", users);
+      saveData("currentUser", user);
+      location.href = "success.html?type=register";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireMap Petugas - detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+/* CSS halaman ini */
+:root { --orange: #ffb30f; --blue: #c5dbfa; --pink: #fac8cb; --green: #b5d7b5; --text: #222; }
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { margin: 0; background: #e9e9e9; color: var(--text); }
+.phone { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; background: white; overflow: hidden; padding-bottom: 80px; }
+.btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 10px; background: var(--orange); color: white; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+.center { text-align: center; }
+.error { color: #d62828; font-size: 12px; min-height: 18px; margin: 6px 0; }
+.input { display: block; width: 100%; margin-bottom: 14px; padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 13px; }
+.input:focus { outline: 2px solid var(--orange); }
+.top-bar { height: 110px; background: var(--orange); }
+.card { flex: 1; padding: 14px 6px; border: none; border-radius: 12px; text-align: center; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--text); cursor: pointer; }
+.card b { display: block; font-size: 20px; }
+.card svg { width: 34px; height: 34px; }
+.pink { background: var(--pink); }
+.label { margin: 18px 20px 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
+.label button { border: none; background: none; color: var(--orange); font-weight: 700; font-size: 12px; cursor: pointer; }
+#map { height: 140px; margin: 0 20px; border-radius: 10px; }
+textarea.input { width: calc(100% - 40px); height: 80px; margin: 0 20px; resize: none; }
+.counter { text-align: right; margin: -26px 30px 0 0; font-size: 10px; color: #777; position: relative; }
+.chips { display: flex; gap: 8px; padding: 0 20px; }
+.chip { flex: 1; padding: 10px 2px; border: none; border-radius: 10px; background: #eee; font-size: 10px; font-weight: 600; cursor: pointer; }
+.chip span { display: block; font-size: 20px; }
+.chip.active { background: #fde2a4; }
+.send { width: 140px; margin: 24px auto 0; }
+.profile { padding: 30px 20px; text-align: center; }
+.profile p { margin: 4px 0; font-size: 13px; }
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: flex; justify-content: space-around; padding: 12px 0; background: white; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); }
+.detail-head { display: flex; align-items: center; gap: 14px; padding: 0 20px; margin-top: -70px; }
+.detail-head .card { flex: none; width: 110px; }
+.detail-head h3 { position: absolute; top: 0; left: 144px; right: 12px; height: 110px; margin: 0; display: flex; align-items: center; gap: 8px; color: white; font-size: clamp(20px, 6.2vw, 28px); font-weight: 700; line-height: 1.15; }
+.nav{z-index:1000;align-items:center}
+.nav svg{width:26px;height:26px;display:block}
+.nav .plus{width:52px;height:52px;margin:-13px 0;border-radius:50%;background:var(--orange);font-size:34px;line-height:50px;text-align:center;text-decoration:none;color:#222}
+.card svg{display:block;width:34px;height:34px;margin:auto}
+.box{margin:14px 20px}
+.ico{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.small{display:inline-block;width:auto;padding:5px 18px;font-size:11px}
+.photo{display:block;width:calc(100% - 40px);margin:20px 20px 0;max-height:160px;object-fit:cover;border-radius:10px}
+.photo[hidden]{display:none}
+[hidden]{display:none!important}
+.ico svg,svg.ico{width:16px;height:16px;vertical-align:-3px}
+.ico{margin-right:6px}
+.profile>svg{width:70px;height:70px}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="top-bar"></div>
+<div class="detail-head">
+  <a class="card pink" href="laporan.html"><svg viewBox="0 0 24 24" fill="#FF5A1F"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><b id="kode"></b>Laporan</a>
+  <h3>Detail Laporan</h3>
+</div>
+<img class="photo" id="foto" src="img/foto-fm001.png" alt="Foto kejadian">
+<p class="box" id="tanpaFoto"></p>
+<div class="label"><span><span class="ico"><svg viewBox="0 0 24 24" fill="#2F80ED"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>Lokasi Kejadian</span></div>
+<div id="map"></div>
+<div class="box"><a class="btn small" id="navigasi" target="_blank" rel="noopener">Navigasi</a></div>
+<div class="label"><span><span class="ico"><svg viewBox="0 0 24 24" fill="#27AE60"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 13h8v1.5H9V13zm0 3h8v1.5H9V16z"/></svg></span>Detail Laporan</span></div>
+<p class="box" id="info"></p>
+<div class="box" id="boxTelepon"><a class="btn small" id="telepon">Telepon</a></div>
+<div class="label"><span><span class="ico"><svg viewBox="0 0 24 24" fill="#FF5A1F"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg></span>Ubah Status</span></div>
+<div class="chips" id="st">
+  <button class="chip" data-v="Diproses">Diproses</button>
+  <button class="chip" data-v="Selesai">Selesai</button>
+  <button class="chip" data-v="Ditolak">Ditolak</button>
+</div>
+<div class="label">Catatan Petugas</div>
+<textarea class="input" id="note" maxlength="500"></textarea>
+<div class="counter" id="count"></div>
+<div class="error center" id="msg"></div>
+<button class="btn send" id="simpan">Simpan</button>
+</div>
+<!-- Navigasi bawah -->
+<nav class="nav">
+  <a href="home.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11z"/></svg></a>
+  <a href="map.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zm0 2.2 6 2v11.6l-6-2V5.2z"/></svg></a>
+  <a href="buat.html" class="plus">+</a>
+  <a href="notifications.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></a>
+  <a href="profile.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z"/></svg></a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+/* Data dan fungsi bantu */
+function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { alert("Penyimpanan browser penuh atau diblokir."); return false; } }
+var AREA = { Bojongsoang: [-6.9833, 107.6367], Baleendah: [-6.9996, 107.6284] };
+function seed() {
+  // rt, rw, wilayah, pelapor, kategori, status, risiko
+  var rows = [["17","02",0,"Budi Santoso","Jaringan listrik","Baru","Tinggi"],["08","01",1,"Ahmad","Sampah","Diproses","Sedang"],
+    ["05","03",1,"Siti Aminah","Permukiman","Selesai","Tinggi"],["17","02",0,"Dewi Lestari","Jaringan listrik","Baru","Tinggi"],
+    ["09","04",0,"Rudi","Lahan kering","Baru","Sedang"],["02","05",1,"Nina","Sampah","Diproses","Rendah"],
+    ["11","02",0,"Agus","Permukiman","Selesai","Rendah"],["03","06",0,"Lina","Lahan kering","Baru","Sedang"]];
+  return {
+    reports: rows.map(function (a, i) {
+      var area = Object.keys(AREA)[a[2]];
+      return { id: "FM-00" + (i + 1), rt: a[0], rw: a[1], area: area, nama: a[3], kat: a[4], status: a[5], risiko: a[6],
+        tgl: (26 - i) + " Des 2026", telp: "08120000000" + (i + 1), lat: AREA[area][0] + i * 0.0004, lng: AREA[area][1] + i * 0.0004,
+        foto: i ? "" : "contoh", catatan: "" };
+    }),
+    notif: [{ n: 1, ref: "FM-004", text: "Laporan baru FM-004 di RT17 / RW02 berpotensi kebakaran", waktu: "Baru saja", api: true },
+      { n: 2, ref: "FM-003", text: "Laporan FM-003 selesai", waktu: "Sebelumnya" }],
+    warnings: []
+  };
+}
+var db = get("fmp_db", null) || seed();
+function save() { return set("fmp_db", db); }
+function notify(text, ref) { db.notif.unshift({ n: Date.now() + Math.random(), ref: ref, text: text, waktu: new Date().toLocaleString("id-ID") }); }
+get("reports", []).forEach(function (w) {
+  var id = "W-" + w.id;
+  if (db.reports.some(function (r) { return r.id === id; })) return;
+  var u = get("users", []).find(function (x) { return x.email === w.email; }) || {};
+  db.reports.unshift({ id: id, rt: "-", rw: "-", area: w.lat < -6.992 ? "Baleendah" : "Bojongsoang", nama: u.name || w.email, telp: u.phone || "",
+    kat: w.kategori, detail: w.detail, status: "Baru", risiko: "Sedang", tgl: w.waktu, lat: w.lat, lng: w.lng, foto: "", namaFoto: w.foto, catatan: "" });
+  notify("Laporan baru " + id + " dari warga berpotensi kebakaran", id);
+});
+save();
+var q = new URLSearchParams(location.search);
+function $(id) { return document.getElementById(id); }
+function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function go(u) { location.href = u; }
+function unread() { return db.notif.filter(function (n) { return !n.read; }).length; }
+function pick(box, fn) { each(box + " .chip", function (c) { c.onclick = function () { each(box + " .chip", function (x) { x.classList.toggle("active", x === c); }); fn(c.dataset.v); }; }); }
+function makeMap(pos, move) {
+  if (!window.L) return null;
+  var map = L.map("map").setView(pos, 15);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+  var m = L.marker(pos, { draggable: !!move }).addTo(map);
+  if (move) {
+    m.on("dragend", function () { var p = m.getLatLng(); move([p.lat, p.lng]); });
+    map.on("click", function (e) { m.setLatLng(e.latlng); move([e.latlng.lat, e.latlng.lng]); });
+  }
+  return { set: function (p) { m.setLatLng(p); map.setView(p, 16); } };
+}
+</script>
+<script>
+/* Logika halaman detail */
+if (!get("fmp_login", false)) location.replace("login.html");
+else (function () {
+    var r = db.reports.find(function (x) { return x.id === q.get("id"); });
+    if (!r) return go("laporan.html");
+    var status = r.status === "Baru" ? "Diproses" : r.status;
+    $("kode").textContent = r.id;
+$("foto").hidden = !r.foto;
+$("tanpaFoto").hidden = !!r.foto;
+$("tanpaFoto").textContent = "Foto: " + (r.namaFoto || "tidak ada");
+$("navigasi").href = "https://www.google.com/maps/dir/?api=1&destination=" + r.lat + "," + r.lng;
+$("info").innerHTML = "RT " + r.rt + " / RW " + r.rw + " · " + r.area + "<br>" + esc(r.kat) + " berisiko · " + r.status + "<br>Pelapor: " + esc(r.nama) + (r.detail ? "<br>" + esc(r.detail) : "");
+$("telepon").href = "tel:" + r.telp;
+$("boxTelepon").hidden = !r.telp;
+$("note").value = r.catatan;
+each("#st .chip", function (c) { c.classList.toggle("active", c.dataset.v === status); });
+    makeMap([r.lat, r.lng]);
+    ($("note").oninput = function () { $("count").textContent = $("note").value.length + "/500"; })();
+    pick("#st", function (v) { status = v; $("msg").textContent = ""; });
+    $("simpan").onclick = function () {
+      var changed = r.status !== status;
+      r.status = status; r.catatan = $("note").value.trim();
+      if (changed) notify("Laporan " + r.id + " " + status.toLowerCase(), r.id);
+      var warga = get("reports", []);
+      warga.forEach(function (w) { if ("W-" + w.id === r.id) w.status = status; });
+      if (warga.length) set("reports", warga);
+      if (save()) { alert("Perubahan disimpan."); location.reload(); }
+    };
+})();
+</script>
+</body>
+</html>

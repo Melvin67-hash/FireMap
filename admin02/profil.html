@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil • FIREMAP</title>
+  <style>
+    .box { box-sizing:border-box }
+    .body { margin:0; font:14px/1.5 "Segoe UI",sans-serif; color:#1c2534 }
+    .btn,.input,.select,.textarea { font:inherit; color:inherit; border:1px solid #e4e7eb; border-radius:8px; padding:9px 13px; background:white }
+    .btn { cursor:pointer; background:transparent; border-color:transparent; text-align:left; font-weight:600 }
+    .btn:hover,.btn.on { background:#fff4d9; color:#885000 }
+    .btn:disabled { opacity:.4; cursor:default }
+    .btn:focus-visible,.input:focus,.select:focus,.textarea:focus { outline:2px solid #a86100 }
+    .small { display:block; color:#697384; font-size:12px; font-weight:400 }
+
+    /* Menu dan header */
+    .sidebar { position:fixed; inset:0 auto 0 0; width:215px; background:#ffb409; padding:26px 16px; display:flex; flex-direction:column; overflow:auto; color:#502f00 }
+    .brand { display:flex; align-items:center; gap:8px; font-size:21px; font-weight:900; color:white; margin-bottom:46px }
+    .brand-img { width:48px; height:52px; object-fit:contain }
+    .sidebar-label { color:#714704; font-size:11px; display:block }
+    .sidebar-btn { width:100%; margin:4px 0; padding:12px 9px }
+    .sidebar-icon { width:24px; font-size:16px }
+    .nav { margin:10px 0 30px }
+    .nav-badge { float:right; background:#ffe8ac; padding:0 5px; border-radius:5px }
+    .sidebar-footer { margin:auto 0 26px; background:#fff9ea; padding:16px; border-radius:12px; font-size:13px; font-weight:bold }
+    .main { margin-left:215px; padding:0 3% 36px }
+    .header,.row,.pages { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .header { border-bottom:1px solid #eee; padding:22px 0; margin-bottom:20px }
+    .header-title,.count,.pages-info,.row-title { margin-right:auto }
+    .sup { color:#df3737 }
+    .title-xl,.title-md,.title-sm,.text { margin:3px 0 }
+    .title-xl { font-size:28px; letter-spacing:-.7px }
+    .title-md { font-size:17px }
+    .title-sm { font-size:15px }
+    .pair { display:grid; gap:20px; margin:14px 0; grid-template-columns:1fr 1fr }
+    .card { border:1px solid #e4e7ec; border-radius:13px; padding:20px 24px; min-width:0; background:white; margin-bottom:20px }
+    .link { color:#825000; text-decoration:none; font-weight:600 }
+    .link:hover { text-decoration:underline }
+    .nav-link { display:block; padding:12px 9px; border-radius:8px; color:inherit; margin:4px 0; text-decoration:none; font-weight:600 }
+    .nav-link:hover,.nav-link-active { background:#fff5dd; text-decoration:none }
+    .header-link { color:inherit; padding:8px; text-decoration:none; font-weight:600 }
+    .header-icon { font-size:20px }
+    .profile-head { display:flex; align-items:center; gap:16px; margin-bottom:18px }
+    .profile-avatar { width:64px; height:64px; border-radius:50%; background:#fff4d9; color:#885000; display:flex; align-items:center; justify-content:center; font-size:26px }
+    .profile-item { border:1px solid #eef0f4; border-radius:10px; padding:12px 14px; background:#fafbfc }
+    .profile-value { font-weight:600; color:#1c2534; margin-top:2px }
+    .badge-ok { display:inline-block; padding:4px 10px; border-radius:6px; background:#dcf5e6; color:#146c38; font-size:12px; font-weight:600 }
+    .primary { background:#ffb409; color:#502f00; border:1px solid #ffb409; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; display:inline-block; text-decoration:none }
+    .primary:hover { background:#efa315; text-decoration:none }
+
+    /* Tampilan responsif */
+    @media(max-width:1150px) {
+      .main { padding:0 15px 24px }
+    }
+    @media(max-width:950px) {
+      .sidebar { position:static; width:auto; padding:6px 12px; display:block }
+      .sidebar-label,.sidebar-footer,.brand-sub { display:none }
+      .brand { margin:0; display:inline-flex }
+      .brand-img { height:36px }
+      .sidebar-logout { float:right; width:auto; font-size:12px; padding:7px }
+      .nav { display:flex; overflow:auto; white-space:nowrap; margin:0; clear:both }
+      .main { margin:0 }
+      .header { padding:10px 0 }
+      .title-xl { font-size:23px }
+      .pair { grid-template-columns:1fr }
+      .nav-link { font-size:13px; padding:8px }
+    }
+
+    @font-face { font-family: FiremapIcons; font-weight: 900; src: url("../vendor/fontawesome/webfonts/fa-solid-900.woff2"); }
+    @font-face { font-family: FiremapIcons; font-weight: 400; src: url("../vendor/fontawesome/webfonts/fa-regular-400.woff2"); }
+    .fa-solid, .fa-regular { display: inline-block; font: 900 1em/1 FiremapIcons; }
+    .fa-regular { font-weight: 400; }
+    .fa-bell::before { content: "\f0f3"; }
+    .fa-chart-column::before { content: "\e0e3"; }
+    .fa-file-lines::before { content: "\f15c"; }
+    .fa-user::before { content: "\f007"; }
+    .fa-location-dot::before { content: "\f3c5"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-right-from-bracket::before { content: "\f2f5"; }
+    .fa-table-cells-large::before { content: "\f009"; }
+    .fa-triangle-exclamation::before { content: "\f071"; }
+  </style>
+  <script src="session.js"></script>
+</head>
+<body class="body box">
+  <!-- Menu admin -->
+  <aside class="sidebar box">
+    <div class="brand">
+      <img class="brand-img" src="../img/logo.png" alt="">
+      <div>FIREMAP<small class="small brand-sub">Sistem deteksi dini</small></div>
+    </div>
+    <small class="sidebar-label">RUANG KERJA KECAMATAN</small>
+    <nav class="nav">
+      <a class="nav-link" href="dashboard.html">
+        <i class="fa-solid fa-table-cells-large sidebar-icon"></i>Dashboard
+      </a>
+      <a class="nav-link" href="laporan.html">
+        <i class="fa-solid fa-file-lines sidebar-icon"></i>Laporan Masuk <b class="nav-badge" id="total"></b>
+      </a>
+      <a class="nav-link" href="rekap.html">
+        <i class="fa-solid fa-location-dot sidebar-icon"></i>Rekap Wilayah
+      </a>
+      <a class="nav-link" href="analitik.html">
+        <i class="fa-solid fa-chart-column sidebar-icon"></i>Analitik
+      </a>
+      <a class="nav-link" href="peta.html">
+        <i class="fa-solid fa-map-location-dot sidebar-icon"></i>Peta Kebakaran
+      </a>
+      <a class="nav-link" href="peringatan.html">
+        <i class="fa-solid fa-bell sidebar-icon"></i>Peringatan &amp; WA
+      </a>
+      <a class="nav-link nav-link-active" href="profil.html" aria-current="page">
+        <i class="fa-solid fa-user sidebar-icon"></i>Profil
+      </a>
+    </nav>
+    <footer class="sidebar-footer">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <p class="text">Siaga, sebelum terjadi.</p>
+      <small class="small">Pantau risiko. Lindungi masyarakat bersama.</small>
+    </footer>
+    <button class="btn sidebar-btn sidebar-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket sidebar-icon"></i> Keluar</button>
+  </aside>
+
+  <main class="main box">
+    <header class="header">
+      <div class="header-title">
+        <small class="small" id="crumb"></small>
+        <h1 class="title-xl">Profil</h1>
+      </div>
+      <a class="header-link" href="notifikasi.html" aria-label="Notifikasi">
+        <i class="fa-regular fa-bell header-icon"></i><sup class="sup"></sup>
+      </a>
+      <a class="header-link" href="profil.html">Pak Camat ﹀<small class="small">Kecamatan Bojongsoang</small></a>
+    </header>
+    <script src="admin.js"></script>
+
+    <article class="card">
+      <div class="profile-head">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+          <h2 class="title-md">Pak Camat</h2>
+          <small class="small">Administrator Kecamatan Bojongsoang</small>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="profile-item">
+          <small class="small">Nama Lengkap</small>
+          <div class="profile-value">Pak Camat</div>
+        </div>
+        <div class="profile-item">
+          <small class="small">Jabatan</small>
+          <div class="profile-value">Camat / Admin Utama</div>
+        </div>
+        <div class="profile-item">
+          <small class="small">Wilayah Kerja</small>
+          <div class="profile-value">Kecamatan Bojongsoang</div>
+        </div>
+        <div class="profile-item">
+          <small class="small">Status Akun</small>
+          <div class="profile-value"><span class="badge-ok">Aktif</span></div>
+        </div>
+      </div>
+      <p class="text">Akun ini digunakan untuk memantau laporan warga, rekap wilayah, serta koordinasi penanganan kebakaran di Kecamatan Bojongsoang.</p>
+      <div class="row" style="margin-top:14px">
+        <a class="primary" href="../login.html">Buka portal warga</a>
+        <button class="btn" onclick="logout()">Keluar dari akun</button>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

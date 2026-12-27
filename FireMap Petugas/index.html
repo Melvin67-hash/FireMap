@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireMap Petugas - index</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* CSS halaman ini */
+:root { --orange: #ffb30f; --blue: #c5dbfa; --pink: #fac8cb; --green: #b5d7b5; --text: #222; }
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { margin: 0; background: #e9e9e9; color: var(--text); }
+.phone { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; background: white; overflow: hidden; padding-bottom: 80px; }
+.splash { padding-bottom: 0; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.logo { width: 150px; height: 150px; border-radius: 50%; }
+.banner { position: absolute; bottom: 0; left: 0; width: 100%; }
+#map { height: 140px; margin: 0 20px; border-radius: 10px; }
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: flex; justify-content: space-around; padding: 12px 0; background: white; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); }
+.nav{z-index:1000;align-items:center}
+.nav svg{width:26px;height:26px;display:block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="phone splash">
+<img class="logo" src="img/logo.png" alt="Logo FireMap">
+<img class="banner" src="img/banner.png" alt="">
+</div>
+
+<script>
+/* Data dan fungsi bantu */
+function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function go(u) { location.href = u; }
+</script>
+<script>
+/* Logika halaman index */
+(function () {
+setTimeout(function () { go(get("fmp_login", false) ? "home.html" : "login.html"); }, 3000);
+})();
+</script>
+</body>
+</html>

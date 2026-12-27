@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireMap Petugas - map</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* CSS halaman ini */
+:root { --orange: #ffb30f; --blue: #c5dbfa; --pink: #fac8cb; --green: #b5d7b5; --text: #222; }
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { margin: 0; background: #e9e9e9; color: var(--text); }
+.phone { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; background: white; overflow: hidden; padding-bottom: 80px; }
+.top-bar { height: 110px; background: var(--orange); }
+.card { flex: 1; padding: 14px 6px; border: none; border-radius: 12px; text-align: center; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--text); cursor: pointer; }
+.card b { display: block; font-size: 20px; }
+.card svg { width: 34px; height: 34px; }
+.blue { background: var(--blue); }
+.map-preview { display: block; width: calc(100% - 40px); margin: 0 20px; border-radius: 10px; }
+.legend { display: flex; gap: 16px; margin: 8px 20px; font-size: 11px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+#map { height: 140px; margin: 0 20px; border-radius: 10px; }
+.profile { padding: 30px 20px; text-align: center; }
+.profile p { margin: 4px 0; font-size: 13px; }
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: flex; justify-content: space-around; padding: 12px 0; background: white; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); }
+.detail-head { display: flex; align-items: center; gap: 14px; padding: 0 20px; margin-top: -70px; }
+.detail-head .card { flex: none; width: 110px; }
+.detail-head h3 { position: absolute; top: 0; left: 144px; right: 12px; height: 110px; margin: 0; display: flex; align-items: center; gap: 8px; color: white; font-size: clamp(20px, 6.2vw, 28px); font-weight: 700; line-height: 1.15; }
+.area-name { margin: 28px 20px 10px; font-size: 20px; }
+.nav{z-index:1000;align-items:center}
+.nav svg{width:26px;height:26px;display:block}
+.nav .plus{width:52px;height:52px;margin:-13px 0;border-radius:50%;background:var(--orange);font-size:34px;line-height:50px;text-align:center;text-decoration:none;color:#222}
+.card svg{display:block;width:34px;height:34px;margin:auto}
+.small{display:inline-block;width:auto;padding:5px 18px;font-size:11px}
+.legend+small{display:block;margin:0 20px;font-size:11px}
+[hidden]{display:none!important}
+.plain{color:inherit;text-decoration:none}
+.profile>svg{width:70px;height:70px}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="top-bar"></div>
+<div class="detail-head">
+  <div class="card blue"><svg viewBox="0 0 24 24" fill="#2F80ED"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b id="jmlWilayah"></b>Wilayah</div>
+  <h3>Peta</h3>
+</div>
+<a href="laporan.html?area=Bojongsoang" class="plain">
+  <h2 class="area-name">Bojongsoang</h2>
+  <img class="map-preview" src="img/map-preview.png" alt="Peta Bojongsoang">
+  <div class="legend">
+  <span><i class="dot" style="background:#4caf50"></i>Rendah</span>
+  <span><i class="dot" style="background:#ffb30f"></i>Sedang</span>
+  <span><i class="dot" style="background:#e53935"></i>Tinggi</span>
+</div>
+  <small id="infoBojongsoang"></small>
+</a>
+<a href="laporan.html?area=Baleendah" class="plain">
+  <h2 class="area-name">Baleendah</h2>
+  <img class="map-preview" src="img/map-preview.png" alt="Peta Baleendah">
+  <div class="legend">
+  <span><i class="dot" style="background:#4caf50"></i>Rendah</span>
+  <span><i class="dot" style="background:#ffb30f"></i>Sedang</span>
+  <span><i class="dot" style="background:#e53935"></i>Tinggi</span>
+</div>
+  <small id="infoBaleendah"></small>
+</a>
+</div>
+<!-- Navigasi bawah -->
+<nav class="nav">
+  <a href="home.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11z"/></svg></a>
+  <a href="map.html" ><svg viewBox="0 0 24 24" fill="#FFB30F"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2zm0 2.2 6 2v11.6l-6-2V5.2z"/></svg></a>
+  <a href="buat.html" class="plus">+</a>
+  <a href="notifications.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></a>
+  <a href="profile.html" ><svg viewBox="0 0 24 24" fill="#222222"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z"/></svg></a>
+</nav>
+<script>
+/* Data dan fungsi bantu */
+function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { alert("Penyimpanan browser penuh atau diblokir."); return false; } }
+var AREA = { Bojongsoang: [-6.9833, 107.6367], Baleendah: [-6.9996, 107.6284] };
+function seed() {
+  // rt, rw, wilayah, pelapor, kategori, status, risiko
+  var rows = [["17","02",0,"Budi Santoso","Jaringan listrik","Baru","Tinggi"],["08","01",1,"Ahmad","Sampah","Diproses","Sedang"],
+    ["05","03",1,"Siti Aminah","Permukiman","Selesai","Tinggi"],["17","02",0,"Dewi Lestari","Jaringan listrik","Baru","Tinggi"],
+    ["09","04",0,"Rudi","Lahan kering","Baru","Sedang"],["02","05",1,"Nina","Sampah","Diproses","Rendah"],
+    ["11","02",0,"Agus","Permukiman","Selesai","Rendah"],["03","06",0,"Lina","Lahan kering","Baru","Sedang"]];
+  return {
+    reports: rows.map(function (a, i) {
+      var area = Object.keys(AREA)[a[2]];
+      return { id: "FM-00" + (i + 1), rt: a[0], rw: a[1], area: area, nama: a[3], kat: a[4], status: a[5], risiko: a[6],
+        tgl: (26 - i) + " Des 2026", telp: "08120000000" + (i + 1), lat: AREA[area][0] + i * 0.0004, lng: AREA[area][1] + i * 0.0004,
+        foto: i ? "" : "contoh", catatan: "" };
+    }),
+    notif: [{ n: 1, ref: "FM-004", text: "Laporan baru FM-004 di RT17 / RW02 berpotensi kebakaran", waktu: "Baru saja", api: true },
+      { n: 2, ref: "FM-003", text: "Laporan FM-003 selesai", waktu: "Sebelumnya" }],
+    warnings: []
+  };
+}
+var db = get("fmp_db", null) || seed();
+function save() { return set("fmp_db", db); }
+function notify(text, ref) { db.notif.unshift({ n: Date.now() + Math.random(), ref: ref, text: text, waktu: new Date().toLocaleString("id-ID") }); }
+get("reports", []).forEach(function (w) {
+  var id = "W-" + w.id;
+  if (db.reports.some(function (r) { return r.id === id; })) return;
+  var u = get("users", []).find(function (x) { return x.email === w.email; }) || {};
+  db.reports.unshift({ id: id, rt: "-", rw: "-", area: w.lat < -6.992 ? "Baleendah" : "Bojongsoang", nama: u.name || w.email, telp: u.phone || "",
+    kat: w.kategori, detail: w.detail, status: "Baru", risiko: "Sedang", tgl: w.waktu, lat: w.lat, lng: w.lng, foto: "", namaFoto: w.foto, catatan: "" });
+  notify("Laporan baru " + id + " dari warga berpotensi kebakaran", id);
+});
+save();
+function $(id) { return document.getElementById(id); }
+function unread() { return db.notif.filter(function (n) { return !n.read; }).length; }
+</script>
+<script>
+/* Logika halaman map */
+if (!get("fmp_login", false)) location.replace("login.html");
+else (function () {
+$("jmlWilayah").textContent = Object.keys(AREA).length;
+Object.keys(AREA).forEach(function (a) {
+  var list = db.reports.filter(function (r) { return r.area === a; });
+  $("info" + a).textContent = list.length + " laporan · " + list.filter(function (r) { return r.risiko === "Tinggi"; }).length + " risiko tinggi";
+});
+})();
+</script>
+</body>
+</html>

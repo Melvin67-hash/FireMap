@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FireMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root { --orange: #ffb30f;
+  --blue: #c5dbfa;
+  --pink: #fac8cb;
+  --green: #b5d7b5;
+  --text: #222; }
+* { box-sizing: border-box;
+  font-family: "Poppins", sans-serif; }
+body { margin: 0;
+  background: #e9e9e9;
+  color: var(--text); }
+.phone { position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  padding-bottom: 80px; }
+.btn { display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer; }
+.center { text-align: center; }
+.error { color: #d62828;
+  font-size: 12px;
+  min-height: 18px;
+  margin: 6px 0; }
+.input { display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 13px; }
+.input:focus { outline: 2px solid var(--orange); }
+.top-bar { height: 110px;
+  background: var(--orange); }
+.cards { display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  margin-top: -70px; }
+.card { flex: 1;
+  padding: 14px 6px;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer; }
+.card b { display: block;
+  font-size: 20px; }
+.card svg { width: 34px;
+  height: 34px; }
+.blue { background: var(--blue); }
+.green { background: var(--green); }
+.label { margin: 18px 20px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between; }
+.label button { border: none;
+  background: none;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer; }
+#map { height: 140px;
+  margin: 0 20px;
+  border-radius: 10px; }
+textarea.input { width: calc(100% - 40px);
+  height: 80px;
+  margin: 0 20px;
+  resize: none; }
+.counter { text-align: right;
+  margin: -26px 30px 0 0;
+  font-size: 10px;
+  color: #777;
+  position: relative; }
+.chips { display: flex;
+  gap: 8px;
+  padding: 0 20px; }
+.chip { flex: 1;
+  padding: 10px 2px;
+  border: none;
+  border-radius: 10px;
+  background: #eee;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer; }
+.chip span { display: block;
+  font-size: 20px; }
+.send { width: 140px;
+  margin: 24px auto 0; }
+.photo-name { margin: 8px 20px 0;
+  font-size: 11px;
+  color: #555; }
+  </style>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+</head>
+<body>
+  <div class="phone">
+    <div class="top-bar"></div>
+
+    <div class="cards">
+      <label class="card blue">
+        <div style="font-size:34px;color:#2f80ed"><i class="fa-solid fa-camera"></i></div>Ambil Foto
+        <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+      </label>
+      <label class="card green">
+        <div style="font-size:34px;color:#27ae60"><i class="fa-solid fa-image"></i></div>Ambil dari Galeri
+        <input type="file" id="galeri" accept="image/*" hidden>
+      </label>
+    </div>
+    <div class="photo-name" id="fotoName"></div>
+
+    <div class="label"><span><i class="fa-solid fa-location-dot fa-fw" style="color:#ffb30f"></i> Lokasi Kejadian</span> <button id="btnLokasi" type="button"><i class="fa-solid fa-location-crosshairs"></i> Saat Ini</button></div>
+    <div id="map"></div>
+
+    <div class="label"><span><i class="fa-solid fa-pen-to-square fa-fw" style="color:#ffb30f"></i> Detail Laporan</span></div>
+    <textarea class="input" id="detail" maxlength="500" placeholder="Jelaskan kondisi atau informasi tambahan..."></textarea>
+    <div class="counter" id="counter">0/500</div>
+
+    <div class="label"><span><i class="fa-solid fa-triangle-exclamation fa-fw" style="color:#ffb30f"></i> Kategori Potensi Kebakaran</span></div>
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-kategori="Jaringan Listrik"><span><i class="fa-solid fa-bolt"></i></span>Jaringan Listrik</button>
+      <button type="button" class="chip" data-kategori="Sampah"><span><i class="fa-solid fa-trash-can"></i></span>Sampah</button>
+      <button type="button" class="chip" data-kategori="Permukiman"><span><i class="fa-solid fa-house"></i></span>Permukiman</button>
+      <button type="button" class="chip" data-kategori="Lahan Kering"><span><i class="fa-solid fa-sun-plant-wilt"></i></span>Lahan Kering</button>
+    </div>
+    <div class="error center" id="error"></div>
+
+    <button class="btn send" id="kirim" type="button">Kirim</button>
+  </div>
+
+  <div id="nav"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    requireLogin();
+    renderNav("report");
+
+    // ----- Peta lokasi (Leaflet) -----
+    var lat = -7.0, lng = 107.63; // sekitar Baleendah
+    var map = L.map("map").setView([lat, lng], 14);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+    var marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+    // Pin bisa digeser, koordinat ikut berubah
+    marker.on("dragend", function () {
+      lat = marker.getLatLng().lat;
+      lng = marker.getLatLng().lng;
+    });
+
+    // Tombol "Saat Ini" memakai GPS
+    document.getElementById("btnLokasi").onclick = function () {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        lat = pos.coords.latitude;
+        lng = pos.coords.longitude;
+        marker.setLatLng([lat, lng]);
+        map.setView([lat, lng], 16);
+      }, function () {
+        alert("Lokasi tidak bisa diambil. Geser pin secara manual.");
+      });
+    };
+
+    // ----- Foto -----
+    var namaFoto = "";
+    function pilihFoto(e) {
+      if (e.target.files.length > 0) {
+        namaFoto = e.target.files[0].name;
+        document.getElementById("fotoName").textContent = "Foto: " + namaFoto;
+      }
+    }
+    document.getElementById("foto").onchange = pilihFoto;
+    document.getElementById("galeri").onchange = pilihFoto;
+
+    // ----- Hitung karakter -----
+    document.getElementById("detail").oninput = function () {
+      document.getElementById("counter").textContent = this.value.length + "/500";
+    };
+
+    // ----- Pilih kategori -----
+    var kategori = "";
+    var chips = document.querySelectorAll(".chip");
+    chips.forEach(function (chip) {
+      chip.onclick = function () {
+        chips.forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        kategori = chip.dataset.kategori;
+        document.getElementById("error").textContent = "";
+      };
+    });
+
+    // ----- Kirim laporan -----
+    document.getElementById("kirim").onclick = function () {
+      var detail = document.getElementById("detail").value.trim();
+      if (!kategori) {
+        document.getElementById("error").textContent = "Pilih kategori dulu.";
+        return;
+      }
+      if (!detail) {
+        document.getElementById("error").textContent = "Detail laporan wajib diisi.";
+        return;
+      }
+
+      var reports = getData("reports", []);
+      reports.push({
+        id: "FM-" + String(reports.length + 1).padStart(3, "0"),
+        email: currentUser().email,
+        kategori: kategori,
+        detail: detail,
+        foto: namaFoto,
+        lat: lat,
+        lng: lng,
+        status: "Diterima",
+        waktu: new Date().toLocaleString("id-ID")
+      });
+      saveData("reports", reports);
+      location.href = "success.html?type=report";
+    };
+  </script>
+</body>
+</html>

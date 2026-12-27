@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FireMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root { --orange: #ffb30f;
+  --blue: #c5dbfa;
+  --pink: #fac8cb;
+  --green: #b5d7b5;
+  --text: #222; }
+* { box-sizing: border-box;
+  font-family: "Poppins", sans-serif; }
+body { margin: 0;
+  background: #e9e9e9;
+  color: var(--text); }
+.phone { position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: white;
+  overflow: hidden;
+  padding-bottom: 80px; }
+.btn { display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer; }
+.back { position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  line-height: 26px;
+  font-size: 20px;
+  text-decoration: none; }
+.logo { width: 150px;
+  height: 150px;
+  border-radius: 50%; }
+.welcome { padding: 120px 40px 0;
+  text-align: center; }
+.welcome .logo { margin-bottom: 50px; }
+.welcome .btn { margin-bottom: 14px; }
+.or { display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 24px;
+  font-weight: 700;
+  font-size: 12px; }
+.or::before,
+.or::after { content: "";
+  flex: 1;
+  height: 1px;
+  background: #f3d98c; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <a href="home.html" class="back">‹</a>
+    <div class="welcome">
+      <img class="logo" src="img/logo.png" alt="Logo FireMap">
+      <a href="login.html" class="btn">Log In</a>
+      <div class="or">OR</div>
+      <a href="register.html" class="btn">Register</a>
+    </div>
+  </div>
+</body>
+</html>

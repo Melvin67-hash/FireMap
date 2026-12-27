@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin FIREMAP</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; font:14px/1.5 "Segoe UI",sans-serif; color:#1c2534 }
+    a { color:#825000; text-decoration:none; font-weight:600 }
+  </style>
+  <script src="session.js"></script>
+</head>
+<body>
+  <script>
+    if (sessionStorage.getItem('fmAdmin') === 'aktif') location.replace('dashboard.html')
+  </script>
+  <a href="login.html">Masuk sebagai admin</a>
+</body>
+</html>
+

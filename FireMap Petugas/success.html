@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireMap Petugas - success</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* CSS halaman ini */
+:root { --orange: #ffb30f; --blue: #c5dbfa; --pink: #fac8cb; --green: #b5d7b5; --text: #222; }
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { margin: 0; background: #e9e9e9; color: var(--text); }
+.phone { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; background: white; overflow: hidden; padding-bottom: 80px; }
+.btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 10px; background: var(--orange); color: white; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+.back { position: absolute; top: 16px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: white; text-align: center; line-height: 26px; font-size: 20px; text-decoration: none; }
+.success { padding-top: 170px; text-align: center; }
+.success .btn { width: 80%; margin: 20px auto 10px; font-size: 13px; }
+.success p { font-size: 13px; }
+#map { height: 140px; margin: 0 20px; border-radius: 10px; }
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: flex; justify-content: space-around; padding: 12px 0; background: white; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); }
+.nav{z-index:1000;align-items:center}
+.nav svg{width:26px;height:26px;display:block}
+[hidden]{display:none!important}
+.success svg{width:70px;height:70px}
+</style>
+</head>
+<body>
+<div class="phone">
+<a class="back" href="home.html">‹</a>
+<div class="success">
+  <svg fill="#27AE60" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+  <a class="btn" href="home.html">Peringatan Berhasil Dikirim</a>
+  <p>Terimakasih</p>
+</div>
+</div>
+
+<script>
+/* Data dan fungsi bantu */
+function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function go(u) { location.href = u; }
+</script>
+<script>
+/* Logika halaman success */
+if (!get("fmp_login", false)) location.replace("login.html");
+else (function () {
+setTimeout(function () { go("home.html"); }, 2500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifikasi • FIREMAP</title>
+  <style>
+    * { box-sizing:border-box }
+    .fm-body { margin:0; font:14px/1.5 "Segoe UI",sans-serif; color:#1c2534 }
+    .fm-button,.fm-input,.fm-select,.fm-textarea { font:inherit; color:inherit; border:1px solid #e4e7eb; border-radius:8px; padding:9px 13px; background:white }
+    .fm-button { cursor:pointer; background:transparent; border-color:transparent; text-align:left; font-weight:600 }
+    .fm-button:hover,.fm-button.on { background:#fff4d9; color:#885000 }
+    .fm-button:disabled { opacity:.4; cursor:default }
+    .fm-button:focus-visible,.fm-input:focus,.fm-select:focus,.fm-textarea:focus { outline:2px solid #a86100 }
+    .fm-small { display:block; color:#697384; font-size:12px; font-weight:400 }
+
+    /* Menu dan header */
+    .fm-aside { position:fixed; inset:0 auto 0 0; width:215px; background:#ffb409; padding:26px 16px; display:flex; flex-direction:column; overflow:auto; color:#502f00 }
+    .brand { display:flex; align-items:center; gap:8px; font-size:21px; font-weight:900; color:white; margin-bottom:46px }
+    .brand .fm-img { width:48px; height:52px; object-fit:contain }
+    .fm-aside .fm-small { color:#714704; font-size:11px }
+    .fm-aside .fm-button { width:100%; margin:4px 0; padding:12px 9px }
+    .fm-aside .fm-i { width:24px; font-size:16px }
+    .fm-nav { margin:10px 0 30px }
+    .fm-nav .fm-b { float:right; background:#ffe8ac; padding:0 5px; border-radius:5px }
+    .fm-footer { margin:auto 0 26px; background:#fff9ea; padding:16px; border-radius:12px; font-size:13px; font-weight:bold }
+    .fm-main { margin-left:215px; padding:0 3% 36px }
+    .fm-header,.row,.pages { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .fm-header { border-bottom:1px solid #eee; padding:22px 0; margin-bottom:20px }
+    .fm-header .fm-div, .count,.pages .fm-small,.row .fm-h3 { margin-right:auto }
+    .fm-sup { color:#df3737 }
+    .fm-h1,.fm-h2,.fm-h3,.fm-p { margin:3px 0 }
+    .fm-h1 { font-size:28px; letter-spacing:-.7px }
+    .fm-h2 { font-size:17px }
+    .fm-h3 { font-size:15px }
+    .cards,.plots,.pair { display:grid; gap:20px; margin-bottom:24px; grid-template-columns:repeat(4,1fr) }
+    .fm-article { border:1px solid #e4e7ec; border-radius:13px; padding:18px 20px; min-width:0; background:white }
+    .count,.badge,.tags .fm-button { padding:4px 9px; background:#f1f4f8; border-radius:6px; font-size:12px }
+    .badge { display:inline-block; min-width:150px }
+    .pair { grid-template-columns:1fr 1fr; margin:10px 0 }
+    .fm-textarea,.fm-label .fm-select { width:100%; margin-top:6px }
+    .primary { background:#ffb409; flex:1; text-align:center }
+    [hidden] { display:none!important }
+    /* Navigasi halaman */
+    .fm-a { color:#825000; text-decoration:none; font-weight:600 }
+    .fm-a:hover { text-decoration:underline }
+    .fm-nav .fm-a { display:block; padding:12px 9px; border-radius:8px; color:inherit; margin:4px 0 }
+    .fm-nav .fm-a:hover,.fm-nav .fm-a[aria-current] { background:#fff5dd; text-decoration:none }
+    .fm-header .fm-a { color:inherit; padding:8px }
+    .fm-header .fm-i { font-size:20px }
+    .metric3 .fm-i,.fm-td .fm-i,.error { color:#be3d10 }
+
+    /* Detail dan notifikasi */
+    .incident { max-width:780px; overflow-wrap:anywhere }
+    .incident .fm-article,.notifications .fm-a { display:block; margin:14px 0 }
+    .incident .fm-h3 { margin-top:10px }
+    .history { white-space:pre-line }
+    .status { float:right }
+    .actions { padding-bottom:30px }
+
+    /* Tampilan responsif */
+    @media(max-width:1150px) {
+      .plots { grid-template-columns:1fr 1fr }
+      .cards { grid-template-columns:1fr 1fr }
+      .regions .fm-button,.heads { grid-template-columns:56px 1fr 60px 64px }
+      .fm-main { padding:0 15px 24px }
+    }
+    @media(max-width:950px) {
+      .fm-aside { position:static; width:auto; padding:6px 12px; display:block }
+      .fm-aside>.fm-small,.fm-footer,.brand .fm-small { display:none }
+      .brand { margin:0; display:inline-flex }
+      .brand .fm-img { height:36px }
+      .fm-aside>.fm-button { float:right }
+      .fm-aside .fm-button { width:auto; font-size:12px; padding:7px }
+      .fm-nav { display:flex; overflow:auto; white-space:nowrap; margin:0; clear:both }
+      .fm-main { margin:0 }
+      .fm-header { padding:10px 0 }
+      .plots { grid-template-columns:1fr }
+      .cards { gap:8px }
+      .cards .fm-button { padding:10px; font-size:12px }
+      .cards .fm-i { font-size:22px; margin-right:6px }
+      .cards .fm-span { font-size:11px }
+      .fm-h1 { font-size:23px }
+      .fm-dialog { padding:12px }
+      .fm-input { max-width:100% }
+    }
+    @media(max-width:950px) {
+      .fm-nav .fm-a { font-size:13px; padding:8px }
+     }
+
+    /*!
+     * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+     * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+     * Copyright 2024 Fonticons, Inc.
+     */
+    @font-face { font-family: FiremapIcons; font-weight: 900; src: url("../vendor/fontawesome/webfonts/fa-solid-900.woff2"); }
+    @font-face { font-family: FiremapIcons; font-weight: 400; src: url("../vendor/fontawesome/webfonts/fa-regular-400.woff2"); }
+    .fa-solid, .fa-regular { display: inline-block; font: 900 1em/1 FiremapIcons; }
+    .fa-regular { font-weight: 400; }
+    .fa-bell::before { content: "\f0f3"; }
+    .fa-chart-column::before { content: "\e0e3"; }
+    .fa-file-lines::before { content: "\f15c"; }
+    .fa-user::before { content: "\f007"; }
+    .fa-location-dot::before { content: "\f3c5"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-right-from-bracket::before { content: "\f2f5"; }
+    .fa-table-cells-large::before { content: "\f009"; }
+<style>
+    * { box-sizing:border-box }
+    .fm-body { margin:0; font:14px/1.5 "Segoe UI",sans-serif; color:#1c2534 }
+    .fm-button,.fm-input,.fm-select,.fm-textarea { font:inherit; color:inherit; border:1px solid #e4e7eb; border-radius:8px; padding:9px 13px; background:white }
+    .fm-button { cursor:pointer; background:transparent; border-color:transparent; text-align:left; font-weight:600 }
+    .fm-button:hover,.fm-button.on { background:#fff4d9; color:#885000 }
+    .fm-button:disabled { opacity:.4; cursor:default }
+    .fm-button:focus-visible,.fm-input:focus,.fm-select:focus,.fm-textarea:focus { outline:2px solid #a86100 }
+    .fm-small { display:block; color:#697384; font-size:12px; font-weight:400 }
+
+    /* Menu dan header */
+    .fm-aside { position:fixed; inset:0 auto 0 0; width:215px; background:#ffb409; padding:26px 16px; display:flex; flex-direction:column; overflow:auto; color:#502f00 }
+    .brand { display:flex; align-items:center; gap:8px; font-size:21px; font-weight:900; color:white; margin-bottom:46px }
+    .brand .fm-img { width:48px; height:52px; object-fit:contain }
+    .fm-aside .fm-small { color:#714704; font-size:11px }
+    .fm-aside .fm-button { width:100%; margin:4px 0; padding:12px 9px }
+    .fm-aside .fm-i { width:24px; font-size:16px }
+    .fm-nav { margin:10px 0 30px }
+    .fm-nav .fm-b { float:right; background:#ffe8ac; padding:0 5px; border-radius:5px }
+    .fm-footer { margin:auto 0 26px; background:#fff9ea; padding:16px; border-radius:12px; font-size:13px; font-weight:bold }
+    .fm-main { margin-left:215px; padding:0 3% 36px }
+    .fm-header,.row,.pages { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .fm-header { border-bottom:1px solid #eee; padding:22px 0; margin-bottom:20px }
+    .fm-header .fm-div, .count,.pages .fm-small,.row .fm-h3 { margin-right:auto }
+    .fm-sup { color:#df3737 }
+    .fm-h1,.fm-h2,.fm-h3,.fm-p { margin:3px 0 }
+    .fm-h1 { font-size:28px; letter-spacing:-.7px }
+    .fm-h2 { font-size:17px }
+    .fm-h3 { font-size:15px }
+    .cards,.plots,.pair { display:grid; gap:20px; margin-bottom:24px; grid-template-columns:repeat(4,1fr) }
+    .fm-article { border:1px solid #e4e7ec; border-radius:13px; padding:18px 20px; min-width:0; background:white }
+    .count,.badge,.tags .fm-button { padding:4px 9px; background:#f1f4f8; border-radius:6px; font-size:12px }
+    .badge { display:inline-block; min-width:150px }
+    .pair { grid-template-columns:1fr 1fr; margin:10px 0 }
+    .fm-textarea,.fm-label .fm-select { width:100%; margin-top:6px }
+    .primary { background:#ffb409; flex:1; text-align:center }
+    [hidden] { display:none!important }
+    /* Navigasi halaman */
+    .fm-a { color:#825000; text-decoration:none; font-weight:600 }
+    .fm-a:hover { text-decoration:underline }
+    .fm-nav .fm-a { display:block; padding:12px 9px; border-radius:8px; color:inherit; margin:4px 0 }
+    .fm-nav .fm-a:hover,.fm-nav .fm-a[aria-current] { background:#fff5dd; text-decoration:none }
+    .fm-header .fm-a { color:inherit; padding:8px }
+    .fm-header .fm-i { font-size:20px }
+    .metric3 .fm-i,.fm-td .fm-i,.error { color:#be3d10 }
+
+    /* Detail dan notifikasi */
+    .incident { max-width:780px; overflow-wrap:anywhere }
+    .incident .fm-article,.notifications .fm-a { display:block; margin:14px 0 }
+    .incident .fm-h3 { margin-top:10px }
+    .history { white-space:pre-line }
+    .status { float:right }
+    .actions { padding-bottom:30px }
+
+    /* Tampilan responsif */
+    @media(max-width:1150px) {
+      .plots { grid-template-columns:1fr 1fr }
+      .cards { grid-template-columns:1fr 1fr }
+      .regions .fm-button,.heads { grid-template-columns:56px 1fr 60px 64px }
+      .fm-main { padding:0 15px 24px }
+    }
+    @media(max-width:950px) {
+      .fm-aside { position:static; width:auto; padding:6px 12px; display:block }
+      .fm-aside>.fm-small,.fm-footer,.brand .fm-small { display:none }
+      .brand { margin:0; display:inline-flex }
+      .brand .fm-img { height:36px }
+      .fm-aside>.fm-button { float:right }
+      .fm-aside .fm-button { width:auto; font-size:12px; padding:7px }
+      .fm-nav { display:flex; overflow:auto; white-space:nowrap; margin:0; clear:both }
+      .fm-main { margin:0 }
+      .fm-header { padding:10px 0 }
+      .plots { grid-template-columns:1fr }
+      .cards { gap:8px }
+      .cards .fm-button { padding:10px; font-size:12px }
+      .cards .fm-i { font-size:22px; margin-right:6px }
+      .cards .fm-span { font-size:11px }
+      .fm-h1 { font-size:23px }
+      .fm-dialog { padding:12px }
+      .fm-input { max-width:100% }
+    }
+    @media(max-width:950px) {
+      .fm-nav .fm-a { font-size:13px; padding:8px }
+     }
+
+    /*!
+     * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+     * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+     * Copyright 2024 Fonticons, Inc.
+     */
+    @font-face { font-family: FiremapIcons; font-weight: 900; src: url("../vendor/fontawesome/webfonts/fa-solid-900.woff2"); }
+    @font-face { font-family: FiremapIcons; font-weight: 400; src: url("../vendor/fontawesome/webfonts/fa-regular-400.woff2"); }
+    .fa-solid, .fa-regular { display: inline-block; font: 900 1em/1 FiremapIcons; }
+    .fa-regular { font-weight: 400; }
+    .fa-bell::before { content: "\f0f3"; }
+    .fa-chart-column::before { content: "\e0e3"; }
+    .fa-file-lines::before { content: "\f15c"; }
+    .fa-user::before { content: "\f007"; }
+    .fa-location-dot::before { content: "\f3c5"; }
+    .fa-map-location-dot::before { content: "\f5a0"; }
+    .fa-right-from-bracket::before { content: "\f2f5"; }
+    .fa-table-cells-large::before { content: "\f009"; }
+    .fa-triangle-exclamation::before { content: "\f071"; }
+  </style>
+  </style>
+  <script src="session.js"></script>
+</head>
+<body class="fm-body">
+  <!-- Menu admin -->
+  <aside class="fm-aside">
+    <div class="brand fm-div">
+      <img src="../img/logo.png" alt="" class="fm-img">
+      <div class="fm-div">FIREMAP<small class="fm-small">Sistem deteksi dini</small></div>
+    </div>
+    <small class="fm-small">RUANG KERJA KECAMATAN</small>
+    <nav class="fm-nav">
+      <a href="dashboard.html" class="fm-a">
+        <i class="fa-solid fa-table-cells-large fm-i"></i>Dashboard
+      </a>
+      <a href="laporan.html" class="fm-a">
+        <i class="fa-solid fa-file-lines fm-i"></i>Laporan Masuk <b id="total" class="fm-b"></b>
+      </a>
+      <a href="rekap.html" class="fm-a">
+        <i class="fa-solid fa-location-dot fm-i"></i>Rekap Wilayah
+      </a>
+      <a href="analitik.html" class="fm-a">
+        <i class="fa-solid fa-chart-column fm-i"></i>Analitik
+      </a>
+      <a href="peta.html" class="fm-a">
+        <i class="fa-solid fa-map-location-dot fm-i"></i>Peta Kebakaran
+      </a>
+      <a href="peringatan.html" class="fm-a">
+        <i class="fa-solid fa-bell fm-i"></i>Peringatan &amp; WA
+      </a>
+      <a href="profil.html" class="fm-a">
+        <i class="fa-solid fa-user fm-i"></i>Profil
+      </a>
+    </nav>
+    <footer class="fm-footer">
+      <i class="fa-solid fa-triangle-exclamation fm-i"></i>
+      <p class="fm-p">Siaga, sebelum terjadi.</p>
+      <small class="fm-small">Pantau risiko. Lindungi masyarakat bersama.</small>
+    </footer>
+    <button onclick="logout()" class="fm-button"><i class="fa-solid fa-right-from-bracket fm-i"></i> Keluar</button>
+  </aside>
+
+  <main class="fm-main">
+    <header class="fm-header">
+      <div class="fm-div">
+        <small id="crumb" class="fm-small"></small>
+        <h1 class="fm-h1">Notifikasi</h1>
+      </div>
+      <a href="notifikasi.html" aria-label="Notifikasi" class="fm-a">
+        <i class="fa-regular fa-bell fm-i"></i><sup class="fm-sup"></sup>
+      </a>
+      <a href="peringatan.html" class="fm-a">
+        <i class="fa-solid fa-bell fm-i"></i>Peringatan &amp; WA
+      </a>
+      <a href="profil.html" class="fm-a">Pak Camat ﹀<small class="fm-small">Kecamatan Bojongsoang</small></a>
+    </header>
+    <script src="admin.js"></script>
+
+    <article class="fm-article">
+      <h2 class="fm-h2">Menunggu verifikasi</h2>
+      <p id="empty" class="fm-p">Tidak ada laporan baru.</p>
+      <div id="notifications" class="notifications fm-div"></div>
+      <template id="notification">
+        <a class="fm-a"><b class="fm-b"></b><small class="fm-small"></small></a>
+      </template>
+    </article>
+    <script>
+      for (const report of all) {
+        if (report.s !== 1) continue
+        $('#empty').hidden = true
+        const link = $('#notification').content.firstElementChild.cloneNode(true)
+        link.href = detailUrl(report)
+        link.querySelector('b').textContent = report.name + ' · ' + report.kategori
+        link.querySelector('small').textContent = date(report.created)
+        $('#notifications').append(link)
+      }
+    </script>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireMap Petugas - login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* CSS halaman ini */
+:root { --orange: #ffb30f; --blue: #c5dbfa; --pink: #fac8cb; --green: #b5d7b5; --text: #222; }
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+body { margin: 0; background: #e9e9e9; color: var(--text); }
+.phone { position: relative; max-width: 430px; min-height: 100vh; margin: 0 auto; background: white; overflow: hidden; padding-bottom: 80px; }
+.btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 10px; background: var(--orange); color: white; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+.back { position: absolute; top: 16px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: white; text-align: center; line-height: 26px; font-size: 20px; text-decoration: none; }
+.error { color: #d62828; font-size: 12px; min-height: 18px; margin: 6px 0; }
+.logo { width: 150px; height: 150px; border-radius: 50%; }
+.form-page { padding: 70px 36px 0; text-align: center; }
+.form-page .logo { width: 90px; height: 90px; }
+.form-page h1 { margin: 12px 0 0; font-size: 24px; }
+.form-page p { margin: 4px 0 24px; font-size: 13px; }
+.input { display: block; width: 100%; margin-bottom: 14px; padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 13px; }
+.input:focus { outline: 2px solid var(--orange); }
+.password-box { position: relative; }
+.eye { position: absolute; right: 12px; top: 10px; border: none; background: none; font-size: 16px; cursor: pointer; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 11px; }
+.row a { color: var(--orange); font-weight: 600; text-decoration: none; }
+.label { margin: 18px 20px 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
+.label button { border: none; background: none; color: var(--orange); font-weight: 700; font-size: 12px; cursor: pointer; }
+#map { height: 140px; margin: 0 20px; border-radius: 10px; }
+textarea.input { width: calc(100% - 40px); height: 80px; margin: 0 20px; resize: none; }
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: flex; justify-content: space-around; padding: 12px 0; background: white; box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08); }
+.nav{z-index:1000;align-items:center}
+.nav svg{width:26px;height:26px;display:block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="phone">
+<a class="back" href="index.html">‹</a>
+<form class="form-page" id="f">
+  <img class="logo" src="img/logo.png" alt="Logo FireMap">
+  <h1>Selamat Datang Kembali</h1>
+  <p>Login petugas</p>
+  <input class="input" id="uid" placeholder="NIP / email" autocomplete="username">
+  <div class="password-box">
+    <input class="input" id="pw" type="password" placeholder="Password">
+    <button type="button" class="eye" id="eye">👁</button>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="ingat"> Ingat saya</label>
+    <a href="#" id="lupa">Lupa Password ?</a>
+  </div>
+  <div class="error" id="err"></div>
+  <button class="btn">Masuk</button>
+</form>
+</div>
+
+<script>
+/* Data dan fungsi bantu */
+function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
+function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { alert("Penyimpanan browser penuh atau diblokir."); return false; } }
+var PETUGAS = { nama: "Petugas FireMap", email: "petugas@firemap.id", nip: "12345678", password: "petugas123", telp: "-", wilayah: "Bojongsoang" };
+function $(id) { return document.getElementById(id); }
+function go(u) { location.href = u; }
+</script>
+<script>
+/* Logika halaman login */
+(function () {
+$("uid").value = get("fmp_ingat", ""); $("ingat").checked = !!$("uid").value;
+    $("eye").onclick = function () { $("pw").type = $("pw").type === "password" ? "text" : "password"; };
+    $("lupa").onclick = function (e) { e.preventDefault(); alert("Fitur lupa password belum tersedia."); };
+    $("f").onsubmit = function (e) {
+      e.preventDefault();
+      var id = $("uid").value.trim();
+      if ((id.toLowerCase() !== PETUGAS.email && id !== PETUGAS.nip) || $("pw").value !== PETUGAS.password) { $("err").textContent = "NIP/email atau password salah."; return; }
+      set("fmp_login", true); set("fmp_ingat", $("ingat").checked ? id : ""); go("home.html?sukses=1");
+    };
+})();
+</script>
+</body>
+</html>
